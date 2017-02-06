@@ -1,3 +1,5 @@
+# catalogBuilder-maven-plugin
+
 This project is a maven plugin that generates an XML catalog used to resolve URIs that are in dependencies.
 
 If you try to import a XSL that is in a dependency `{groupId,artifactId,version}`, maven resolves this dependency as a jar URL, and the plugin adds this in the catalog :
@@ -11,7 +13,7 @@ Default is to use only the artifactId as prefix URL, but this can be changed usi
 <plugin>
   <groupId>top.marchand.xml.maven</groupId>
   <artifactId>catalogBuilder-maven-plugin</artifactId>
-  <version>1.0.3</version>
+  <version>1.0.4</version>
   <configuration>
     <patternUrl>groupId:artifactId:/</patternUrl>
   </configuration>
@@ -25,7 +27,7 @@ If the whole jar file URL isn't an option to you, and imagine that you've invent
 <plugin>
   <groupId>top.marchand.xml.maven</groupId>
   <artifactId>catalogBuilder-maven-plugin</artifactId>
-  <version>1.0.3</version>
+  <version>1.0.4</version>
   <configuration>
     <rewriteToProtocol>cp:/</rewriteToProtocol>
   </configuration>
