@@ -33,3 +33,6 @@ If the whole jar file URL isn't an option to you, and imagine that you've invent
   </configuration>
 </plugin>
 ```
+Other configuration options are :
+ - `catalogFileName` : allow to specify another catalog file name
+ - `includeCurrentArtifact` : `true` if you want to include the current project artifact in catalog. `false` by default. Since 1.0.5
