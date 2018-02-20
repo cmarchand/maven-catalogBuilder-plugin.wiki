@@ -149,3 +149,37 @@ Not very useful, but you do what you want...
         </nextCatalogs>
       </configuration>
     </plugin>
+
+### Defining another target location for generated catalog
+
+    <plugin>
+      <groupId>top.marchand.xml.maven</groupId>
+      <artifactId>catalogBuilder-maven-plugin</artifactId>
+      <executions>
+        <execution>
+          <goals>
+            <goal>catalog</goal>
+          </goals>
+        </execution>
+      </executions>
+      <configuration>
+        <catalogFileName>target/classes/catalog.xml</catalogFileName>
+      </configuration>
+    </plugin>
+
+### Re-routing to another protocol
+
+    <plugin>
+      <groupId>top.marchand.xml.maven</groupId>
+      <artifactId>catalogBuilder-maven-plugin</artifactId>
+      <executions>
+        <execution>
+          <goals>
+            <goal>catalog</goal>
+          </goals>
+        </execution>
+      </executions>
+      <configuration>
+        <rewriteToProtocol>cp:/</rewriteToProtocol>
+      </configuration>
+    </plugin>
