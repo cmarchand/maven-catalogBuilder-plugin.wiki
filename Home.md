@@ -15,15 +15,18 @@ URIs are like `dependency://<artifact>/path/to/resource.txt` where
  - **standard** : `groupId+artifactId`
  - **full**     : `groupId+artifactId$version`
 
-artifact format is defined with uriPatterns configuration entry
+artifact format is defined with [uriPatterns](#uriPatterns) configuration entry
 
 ### Configuration parameters
 
 #### catalogFileName
 
-path for generated file. It is a path, relative to ${project.basedir}  
-uriPatterns : URI forms that will be processed by catalog.  
+path for generated file. It is a path, relative to `${project.basedir}`
+
+#### uriPatterns
+URI forms that will be processed by catalog.  
 Possible values are :
+
  - `compact`  : `dependency://artifactId/path/to/res.txt`
  - `standard` : `dependency://groupId+artifactId/path/to/res.txt`
  - `full`     : `dependency://groupId+artifactId$version/path/to/res.txt`
