@@ -15,7 +15,7 @@ URIs are like `dependency://<artifact>/path/to/resource.txt` where
  - **standard** : `groupId+artifactId`
  - **full**     : `groupId+artifactId$version`
 
-artifact format is defined with [uriPatterns](#uriPatterns) configuration entry
+artifact format is defined with [uriPatterns](#uripatterns) configuration entry
 
 ### Configuration parameters
 
