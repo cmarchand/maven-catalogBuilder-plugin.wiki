@@ -3,3 +3,100 @@
 This project is a maven plugin that generates an XML catalog used to resolve URIs that reference resources inside dependencies.
 
 Since 2018-02-20, you should not use anymore [releases 1.X](Releases-1.x). Release 2 changes URI patterns, and declares a URI scheme `dependency://` that denotes a resource inside a dependency.
+
+## Configuration
+
+This plugin allows to generate a catalog based on dependency declarations.
+It maps URIs to jar files, allowing to access a resource via its URI.
+
+URIs are like `dependency://<artifact>/path/to/resource.txt` where  
+`<artifact>` may be :
+ - **compact**  : `artifactId`
+ - **standard** : `groupId+artifactId`
+ - **full**     : `groupId+artifactId$version`
+
+artifact format is defined with uriPatterns configuration entry
+
+### Configuration parameters
+
+#### catalogFileName
+
+path for generated file. It is a path, relative to ${project.basedir}  
+uriPatterns : URI forms that will be processed by catalog.  
+Possible values are :
+ - `compact`  : `dependency://artifactId/path/to/res.txt`
+ - `standard` : `dependency://groupId+artifactId/path/to/res.txt`
+ - `full`     : `dependency://groupId+artifactId$version/path/to/res.txt`
+
+If not defined, `standard` is used.
+
+#### generates
+
+the catalog entries to generate.  
+Possible values are :
+ - `public`
+ - `rewriteSystem`
+ - `rewriteURI`
+ - `system`
+ - `uri`
+
+If not defined, `rewriteURI` and `rewriteSystem` are used.
+
+#### rewriteToProtocol
+
+If defined, all catalog entries will be rewritten to this protocol. Usually, if defined, the value is `cp:/`, and generated artifact will be used with [cp-protocol](https://github.com/cmarchand/cp-protocol).
+
+#### includeCurrentArtifact
+
+Allows to include the project's artifact in generated catalog. Default is `false`.
+
+#### nextCatalogs
+
+A list a `<nextCatalog />` catalog entries.
+
+#### excludes
+
+List of artifacts to exclude from generate. artifacts must be specified as `groupId:artifactId`. Both `groupId` and `artifactId` can be replaced by `*`. `excludes` and [includes](#includes) are exclusives, and **must not** be used together.
+
+If `excludes` is defined, all dependencies are used, except the ones that match `excludes`. Project's artifact is never concerned by excludes.
+
+#### includes
+
+List of artifacts to include. Each artifact must be specified as `groupId:artifactId`. Both `groupId` and `artifactId` can be replaced by `*`. `includes` and [excludes](#excludes) are exclusives, and **must not** be used together.
+
+If `includes` is specified, all dependencies that match includes are used. Project's artifact is processed neither by excludes nor includes
+
+#### delegatesPublic
+
+Allows to add `<delegatePublic/>` entries to generated catalog  
+Each entry should be as :
+
+    <delegateEntry>
+      <startString>publicIdStartString</startString>
+      <catalog>catalog</catalog> 
+    </delegateEntry>
+
+#### delegatesSystem
+
+Allows to add `<delegateSystem/>` entries to generated catalog  
+Each entry should be as :
+
+    <delegateEntry>
+      <startString>publicIdStartString</startString>
+      <catalog>catalog</catalog> 
+    </delegateEntry>
+
+#### delegatesURI
+
+Allows to add `<delegateURI/>` entries to generated catalog  
+Each entry should be as :
+
+    <delegateEntry>
+      <startString>publicIdStartString</startString>
+      <catalog>catalog</catalog> 
+    </delegateEntry>
+  
+## Samples
+
+### Standard configuration, with default options
+
