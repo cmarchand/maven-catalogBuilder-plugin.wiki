@@ -99,4 +99,6 @@ Each entry should be as :
       <catalog>catalog</catalog> 
     </delegateEntry>
 
+## Samples
 
+Samples are [available](Release-2-samples), with all configuration options.
