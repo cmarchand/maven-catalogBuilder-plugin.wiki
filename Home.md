@@ -98,8 +98,5 @@ Each entry should be as :
       <startString>publicIdStartString</startString>
       <catalog>catalog</catalog> 
     </delegateEntry>
-  
-## Samples
 
-### Standard configuration, with default options
 
