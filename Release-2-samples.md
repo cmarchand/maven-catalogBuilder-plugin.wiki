@@ -126,7 +126,7 @@ Not very useful, but you do what you want...
             <startString>http://www.w3c.org/</startString>
             <catalog>catalog4.xml</catalog>
           </entry>
-        </delegatesPublic>
+        </delegatesURI>
       </configuration>
     </plugin>
 
